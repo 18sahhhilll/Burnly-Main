@@ -10,6 +10,7 @@ import authRoutes from './routes/authRoutes.js';
 import scenarioRoutes from './routes/scenarioRoutes.js';
 import ventureRoutes from './routes/ventureRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
+import advisorRoutes from './routes/advisorRoutes.js';
 
 const app = express();
 
@@ -49,6 +50,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/scenarios', scenarioRoutes);
 app.use('/api/ventures', ventureRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/advisor', advisorRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

@@ -3,6 +3,7 @@ import { MetricsOverview } from '../components/MetricsOverview.jsx';
 import { InputForm } from '../components/InputForm.jsx';
 import { ChartsView } from '../components/ChartsView.jsx';
 import { RiskSuggestionsPanel } from '../components/RiskSuggestionsPanel.jsx';
+import { AdvisorPanel } from '../components/AdvisorPanel.jsx';
 import { useScenario } from '../context/ScenarioContext.jsx';
 import { SimulatorSkeleton } from '../components/common/SkeletonLoader.jsx';
 
@@ -43,6 +44,7 @@ export const SimulatorPage = () => {
             scenarioData={effectiveScenarioData}
             simulationResult={simulationResult}
           />
+          <AdvisorPanel scenarioData={effectiveScenarioData} />
         </div>
       </div>
     </div>

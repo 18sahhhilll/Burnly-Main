@@ -16,6 +16,7 @@ import { LandingPage } from '../pages/LandingPage.jsx';
 import { LoginPage } from '../pages/LoginPage.jsx';
 import { SignupPage } from '../pages/SignupPage.jsx';
 import { ForgotPasswordPage } from '../pages/ForgotPasswordPage.jsx';
+import { TermsPage } from '../pages/TermsPage.jsx';
 
 // Protected pages
 import { DashboardPage } from '../pages/DashboardPage.jsx';
@@ -49,6 +50,8 @@ export const AppRouter = () => {
       <Routes>
         {/* ── Public ── */}
         <Route path="/" element={<LandingPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<TermsPage />} />
 
         {/* ── Auth (guest only) ── */}
         <Route path="/login" element={<GuestOnlyRoute><LoginPage /></GuestOnlyRoute>} />

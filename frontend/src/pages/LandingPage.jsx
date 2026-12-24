@@ -577,6 +577,7 @@ export const LandingPage = () => {
               <a href="#features" className="hover:text-white transition-colors">Features</a>
               <a href="#demo" className="hover:text-white transition-colors">Calculator</a>
               <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
+              <Link to="/terms" className="hover:text-white transition-colors">Terms &amp; Privacy</Link>
               <Link to="/login" className="hover:text-white transition-colors">Sign In</Link>
               <Link to="/signup" className="hover:text-white transition-colors">Create Account</Link>
             </div>

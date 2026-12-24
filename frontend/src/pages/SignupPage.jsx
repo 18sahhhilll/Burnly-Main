@@ -269,7 +269,10 @@ export const SignupPage = () => {
                 className="w-4 h-4 mt-0.5 rounded bg-[#131B2E] border-white/20 accent-blue-600 cursor-pointer"
               />
               <span className="leading-snug select-none">
-                I understand that Burnly is a mathematical simulation planning aid and does not constitute formal financial or legal advice.
+                I understand that Burnly is a mathematical simulation planning aid and does not constitute formal financial or legal advice.{' '}
+                <Link to="/terms" className="text-blue-400 hover:text-blue-300 underline">
+                  Read Terms &amp; Privacy
+                </Link>
               </span>
             </label>
 

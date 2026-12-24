@@ -130,6 +130,61 @@ export const llmClient = {
       tokenUsage: usageMetadata.totalTokenCount || 0,
     };
   },
+
+  /**
+   * Generates structured JSON explanation for the deterministic advisor.
+   */
+  generateAdvisorLLM: async ({ prompt, systemInstruction, responseSchema, modelName }) => {
+    const requestedModel = modelName || process.env.GEMINI_MODEL || process.env.LLM_MODEL || 'gemini-2.5-flash';
+    const candidateModels = [...new Set([
+      requestedModel,
+      'gemini-2.5-flash',
+      'gemini-2.0-flash',
+      'gemini-1.5-flash-latest',
+      'gemini-1.5-flash',
+    ])];
+
+    let result = null;
+    let lastError = null;
+
+    for (const targetModel of candidateModels) {
+      try {
+        const modelOptions = {
+          model: targetModel,
+          systemInstruction,
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.2,
+            ...(responseSchema ? { responseSchema } : {}),
+          },
+        };
+
+        const model = getGenAI().getGenerativeModel(modelOptions);
+        result = await model.generateContent(prompt);
+        if (result) break;
+      } catch (err) {
+        lastError = err;
+        if (err.message && (err.message.includes('404') || err.message.includes('not found'))) {
+          console.warn(`[LLM Client] Model ${targetModel} not found. Retrying with next fallback...`);
+          continue;
+        }
+        throw err;
+      }
+    }
+
+    if (!result && lastError) {
+      throw lastError;
+    }
+
+    const responseText = result.response.text();
+    try {
+      return JSON.parse(responseText);
+    } catch {
+      const cleanedText = responseText.replace(/```json\n?|\n?```/g, '').trim();
+      return JSON.parse(cleanedText);
+    }
+  },
 };
 
 export const generateReportLLM = (args) => llmClient.generateReportLLM(args);
+export const generateAdvisorLLM = (args) => llmClient.generateAdvisorLLM(args);
