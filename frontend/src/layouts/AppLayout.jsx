@@ -26,6 +26,7 @@ import { useScenario } from '../context/ScenarioContext.jsx';
 import { Toast } from '../components/Toast.jsx';
 import { CreateScenarioModal } from '../components/CreateScenarioModal.jsx';
 import { DeleteScenarioModal } from '../components/DeleteScenarioModal.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 import { pageVariants, backdropVariants, slideInLeft } from '../lib/animations.js';
 
 const NAV_GROUPS = [
@@ -56,47 +57,47 @@ const NAV_GROUPS = [
   },
 ];
 
-const NavItem = ({ to, label, icon: Icon }) => (
+const PAGE_TITLES = {
+  '/dashboard': 'Dashboard',
+  '/simulator': 'Financial Simulator',
+  '/projections': 'Financial Projections',
+  '/compare': 'Compare Scenarios',
+  '/market': 'Market Intelligence',
+  '/competitors': 'Competitor Mapping',
+  '/roadmap': 'Execution Roadmap',
+  '/pitch-outline': 'Investor Pitch Outline',
+  '/risk-intelligence': 'Risk Intelligence',
+  '/profile': 'Profile & Venture Setup',
+};
+
+const NavItem = ({ to, label, icon: Icon, onNavigate }) => (
   <NavLink
     to={to}
+    onClick={onNavigate}
     className={({ isActive }) =>
-      `relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
+      `flex items-center gap-2.5 px-3 py-2 rounded-full text-sm font-medium transition-colors ${
         isActive
-          ? 'bg-blue-600/20 text-blue-400 border border-blue-600/30 shadow-xs shadow-blue-500/10'
-          : 'text-gray-400 hover:text-gray-200 hover:bg-[#1A2436]/80'
+          ? 'bg-accent-lime text-accent-ink font-semibold'
+          : 'text-ink-muted hover:text-ink-primary hover:bg-surface-raised'
       }`
     }
   >
-    {({ isActive }) => (
-      <>
-        {isActive && (
-          <motion.div
-            layoutId="sidebar-active-indicator"
-            className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-blue-500 rounded-r-full"
-            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-          />
-        )}
-        <Icon className="w-4 h-4 shrink-0" />
-        <span>{label}</span>
-      </>
-    )}
+    <Icon className="w-4 h-4 shrink-0" />
+    <span className="truncate">{label}</span>
   </NavLink>
 );
 
 const Sidebar = ({ onClose }) => (
-  <aside className="flex flex-col h-full bg-[#0B1220] border-r border-[#222E42] w-60 select-none">
+  <aside className="flex flex-col h-full bg-surface-panel border-r border-surface-border w-60 select-none">
     {/* Brand */}
-    <div className="flex items-center justify-between px-4 h-14 border-b border-[#222E42] shrink-0">
-      <Link to="/dashboard" className="flex items-center gap-2.5 group" onClick={onClose}>
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-md shadow-blue-900/30 group-hover:scale-105 transition-transform duration-150">
-          <Flame className="w-4 h-4 text-white" />
-        </div>
-        <span className="text-base font-bold text-white tracking-tight">Burnly</span>
+    <div className="flex items-center justify-between px-4 h-14 border-b border-surface-border shrink-0">
+      <Link to="/dashboard" className="flex items-center" onClick={onClose}>
+        <BrandLogo variant="mark" />
       </Link>
       {onClose && (
         <button
           onClick={onClose}
-          className="lg:hidden text-gray-400 hover:text-white p-1 rounded-md transition-colors"
+          className="lg:hidden text-ink-muted hover:text-ink-primary p-1 rounded-lg transition-colors"
           aria-label="Close navigation"
         >
           <X className="w-4 h-4" />
@@ -105,15 +106,15 @@ const Sidebar = ({ onClose }) => (
     </div>
 
     {/* Nav Groups */}
-    <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-6">
+    <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-5" aria-label="Primary navigation">
       {NAV_GROUPS.map((group) => (
         <div key={group.label}>
-          <p className="text-[10px] uppercase font-bold tracking-widest text-gray-500 px-3 mb-2">
+          <p className="text-[11px] uppercase font-medium tracking-wider text-ink-muted px-3 mb-2">
             {group.label}
           </p>
-          <div className="space-y-0.5">
+          <div className="space-y-1">
             {group.items.map((item) => (
-              <NavItem key={item.to} {...item} />
+              <NavItem key={item.to} {...item} onNavigate={onClose} />
             ))}
           </div>
         </div>
@@ -121,8 +122,11 @@ const Sidebar = ({ onClose }) => (
     </nav>
 
     {/* Footer */}
-    <div className="px-4 py-3 border-t border-[#222E42] text-[10px] text-gray-600">
-      © 2025 Burnly · Financial Simulator
+    <div className="px-4 py-3 border-t border-surface-border flex items-center justify-between text-[11px] text-ink-muted">
+      <span>© {new Date().getFullYear()} Burnly</span>
+      <Link to="/terms" className="hover:text-ink-primary transition-colors">
+        Terms
+      </Link>
     </div>
   </aside>
 );
@@ -146,6 +150,8 @@ export const AppLayout = ({ children }) => {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [deletingScenario, setDeletingScenario] = useState(null);
 
+  const pageTitle = PAGE_TITLES[location.pathname] || 'Burnly';
+
   const showToast = (message, type = 'success') => setToast({ message, type });
 
   const onCreateScenario = async (payload) => {
@@ -167,13 +173,13 @@ export const AppLayout = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1420] text-[#E8EAF0] flex">
+    <div className="min-h-screen bg-surface-bg text-ink-primary flex overflow-x-hidden">
       {/* Desktop Sidebar */}
       <div className="hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:w-60 z-20">
         <Sidebar />
       </div>
 
-      {/* Mobile Sidebar overlay */}
+      {/* Mobile Sidebar drawer */}
       <AnimatePresence>
         {sidebarOpen && (
           <div className="fixed inset-0 z-40 flex lg:hidden">
@@ -182,7 +188,7 @@ export const AppLayout = ({ children }) => {
               initial="initial"
               animate="animate"
               exit="exit"
-              className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/70"
               onClick={() => setSidebarOpen(false)}
             />
             <motion.div
@@ -199,84 +205,94 @@ export const AppLayout = ({ children }) => {
       </AnimatePresence>
 
       {/* Main content area */}
-      <div className="flex flex-col flex-1 lg:ml-60 min-h-screen">
-        {/* Top Header */}
-        <header className="sticky top-0 z-30 bg-[#0B1220]/95 backdrop-blur-sm border-b border-[#222E42] h-14 flex items-center px-3 sm:px-4 gap-2 sm:gap-4">
-          {/* Mobile menu toggle */}
-          <button
-            className="lg:hidden text-gray-400 hover:text-white p-1 rounded-md transition-colors"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open navigation menu"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
-
-          {/* Venture Selector */}
-          <div className="hidden xs:flex items-center gap-1.5 bg-[#1A2436] px-2 sm:px-2.5 py-1.5 rounded-lg border border-[#222E42] min-w-0 transition-colors hover:border-gray-600">
-            <Building2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-            <select
-              value={activeVentureId || ''}
-              onChange={(e) => setActiveVentureId(e.target.value)}
-              className="bg-transparent text-xs text-white focus:outline-none max-w-[100px] sm:max-w-[140px] truncate cursor-pointer"
+      <div className="flex flex-col flex-1 lg:ml-60 min-h-screen min-w-0">
+        {/* Slim Top Bar */}
+        <header className="sticky top-0 z-30 bg-surface-panel border-b border-surface-border h-14 flex items-center justify-between px-3 sm:px-6 gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              className="lg:hidden text-ink-muted hover:text-ink-primary p-1.5 rounded-lg hover:bg-surface-raised transition-colors shrink-0"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open navigation menu"
             >
-              {ventures.map((v) => (
-                <option key={v._id || v.id} value={v._id || v.id} className="bg-[#151D2A]">
-                  {v.name}
-                </option>
-              ))}
-            </select>
+              <Menu className="w-5 h-5" />
+            </button>
+            <h1 className="text-sm sm:text-base font-semibold text-ink-primary truncate">
+              {pageTitle}
+            </h1>
           </div>
 
-          {/* Scenario Selector */}
-          <div className="flex items-center gap-1.5 flex-1 min-w-0">
-            <select
-              value={activeScenarioId || ''}
-              onChange={(e) => setActiveScenarioId(e.target.value)}
-              className="bg-[#1A2436] border border-[#222E42] text-xs text-white rounded-lg px-2 sm:px-2.5 py-1.5 focus:outline-none focus:border-blue-500 max-w-[130px] sm:max-w-[160px] truncate cursor-pointer hover:border-gray-600 transition-colors"
-            >
-              {scenarios.map((s) => (
-                <option key={s.id || s._id} value={s.id || s._id} className="bg-[#151D2A]">
-                  {s.title}
-                </option>
-              ))}
-            </select>
-            <button
-              onClick={() => setIsCreateModalOpen(true)}
-              title="Create New Scenario"
-              className="p-1.5 bg-blue-950/80 hover:bg-blue-900 text-blue-300 border border-blue-800/60 rounded-lg transition-all active:scale-95 flex items-center gap-1 text-xs px-2 sm:px-2.5 cursor-pointer shrink-0"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">New</span>
-            </button>
-            <button
-              onClick={() => activeScenario && setDeletingScenario(activeScenario)}
-              title="Delete Active Scenario"
-              className="hidden sm:block p-1.5 bg-[#1A2436] hover:bg-red-950/50 text-gray-400 hover:text-red-400 border border-[#222E42] hover:border-red-900/60 rounded-lg transition-all active:scale-95 cursor-pointer shrink-0"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* User menu */}
-          {user && (
-            <div className="flex items-center gap-2 border-l border-[#222E42] pl-3 ml-auto shrink-0">
-              <div className="w-7 h-7 rounded-full bg-blue-950 border border-blue-800 text-blue-300 flex items-center justify-center font-bold text-xs uppercase shadow-xs">
-                {user.name ? user.name[0] : 'U'}
-              </div>
-              <span className="text-xs text-gray-300 hidden sm:block">{user.name}</span>
-              <button
-                onClick={handleLogout}
-                title="Logout"
-                className="text-gray-400 hover:text-gray-200 p-1.5 rounded-lg hover:bg-[#1A2436] transition-colors active:scale-95 cursor-pointer"
+          <div className="flex items-center gap-2 min-w-0">
+            {/* Venture Selector */}
+            <div className="flex items-center gap-1.5 bg-surface-raised px-2.5 py-1.5 rounded-lg border border-surface-border min-w-0">
+              <Building2 className="w-3.5 h-3.5 text-accent-lime shrink-0" />
+              <select
+                aria-label="Select venture"
+                value={activeVentureId || ''}
+                onChange={(e) => setActiveVentureId(e.target.value)}
+                className="bg-transparent text-xs text-ink-primary focus:outline-none max-w-[110px] sm:max-w-[160px] truncate cursor-pointer"
               >
-                <LogOut className="w-4 h-4" />
+                {ventures.map((v) => (
+                  <option key={v._id || v.id} value={v._id || v.id} className="bg-surface-panel text-ink-primary">
+                    {v.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Scenario Selector */}
+            <div className="hidden md:flex items-center gap-1.5">
+              <select
+                aria-label="Select scenario"
+                value={activeScenarioId || ''}
+                onChange={(e) => setActiveScenarioId(e.target.value)}
+                className="bg-surface-raised border border-surface-border text-xs text-ink-primary rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-accent-lime max-w-[150px] truncate cursor-pointer"
+              >
+                {scenarios.map((s) => (
+                  <option key={s.id || s._id} value={s.id || s._id} className="bg-surface-panel text-ink-primary">
+                    {s.title}
+                  </option>
+                ))}
+              </select>
+              <button
+                onClick={() => setIsCreateModalOpen(true)}
+                title="Create New Scenario"
+                className="px-2.5 py-1.5 bg-accent-lime hover:opacity-90 text-accent-ink font-semibold rounded-lg text-xs inline-flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>New</span>
+              </button>
+              <button
+                onClick={() => activeScenario && setDeletingScenario(activeScenario)}
+                title="Delete Active Scenario"
+                aria-label="Delete Active Scenario"
+                className="p-1.5 bg-surface-raised hover:text-status-danger text-ink-muted border border-surface-border rounded-lg cursor-pointer shrink-0"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>
-          )}
+
+            {/* User menu */}
+            {user && (
+              <div className="flex items-center gap-2 border-l border-surface-border pl-2 sm:pl-3 shrink-0">
+                <div className="w-7 h-7 rounded-full bg-surface-raised border border-surface-border text-accent-lime flex items-center justify-center font-semibold text-xs uppercase">
+                  {user.name ? user.name[0] : 'U'}
+                </div>
+                <span className="text-xs text-ink-muted hidden sm:block max-w-[90px] truncate">{user.name}</span>
+                <button
+                  onClick={handleLogout}
+                  title="Logout"
+                  aria-label="Logout"
+                  className="text-ink-muted hover:text-ink-primary p-1.5 rounded-lg hover:bg-surface-raised transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
         </header>
 
-        {/* Page content with smooth route transition */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Page content */}
+        <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={location.pathname}

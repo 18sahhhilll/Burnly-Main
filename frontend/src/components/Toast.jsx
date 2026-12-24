@@ -18,16 +18,16 @@ export const Toast = ({ message, type = 'success', onClose }) => {
       animate="animate"
       exit="exit"
       layout
-      className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#1A2436]/95 backdrop-blur-md border border-[#222E42] text-white px-4 py-3 rounded-xl shadow-2xl"
+      className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-surface-panel border border-surface-border text-ink-primary px-4 py-3 rounded-xl"
       role="status"
     >
-      {type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-      {type === 'error' && <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />}
-      {type === 'info' && <Info className="w-4 h-4 text-blue-400 shrink-0" />}
+      {type === 'success' && <CheckCircle2 className="w-4 h-4 text-accent-lime shrink-0" />}
+      {type === 'error' && <AlertCircle className="w-4 h-4 text-status-danger shrink-0" />}
+      {type === 'info' && <Info className="w-4 h-4 text-chart-pale shrink-0" />}
       <span className="text-xs font-medium">{message}</span>
       <button
         onClick={onClose}
-        className="text-gray-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer ml-1 active:scale-95"
+        className="text-ink-muted hover:text-ink-primary p-1 rounded-lg transition-colors cursor-pointer ml-1"
         aria-label="Dismiss notification"
       >
         <X className="w-3.5 h-3.5" />

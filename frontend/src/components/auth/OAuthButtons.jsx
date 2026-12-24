@@ -15,7 +15,7 @@ export const OAuthButtons = () => {
         <button
           type="button"
           onClick={() => handleOAuthClick('Google')}
-          className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#131B2E] hover:bg-[#1A2436] border border-white/10 text-xs font-semibold text-gray-200 transition-all hover:border-white/20 active:scale-98 cursor-pointer"
+          className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-surface-raised hover:bg-surface-raised border border-surface-border text-xs font-semibold text-ink-primary transition-all hover:border-surface-border active:scale-98 cursor-pointer"
         >
           {/* Google Icon */}
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -43,7 +43,7 @@ export const OAuthButtons = () => {
         <button
           type="button"
           onClick={() => handleOAuthClick('GitHub')}
-          className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#131B2E] hover:bg-[#1A2436] border border-white/10 text-xs font-semibold text-gray-200 transition-all hover:border-white/20 active:scale-98 cursor-pointer"
+          className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-surface-raised hover:bg-surface-raised border border-surface-border text-xs font-semibold text-ink-primary transition-all hover:border-surface-border active:scale-98 cursor-pointer"
         >
           {/* GitHub Icon */}
           <svg className="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24">
@@ -54,7 +54,7 @@ export const OAuthButtons = () => {
       </div>
 
       {notice && (
-        <div className="p-2.5 rounded-lg bg-blue-950/70 border border-blue-800/60 text-[11px] text-blue-300 text-center animate-fade-in">
+        <div className="p-2.5 rounded-lg bg-accent-lime/10 border border-accent-lime/40 text-[11px] text-accent-lime text-center animate-fade-in">
           ℹ️ {notice}
         </div>
       )}

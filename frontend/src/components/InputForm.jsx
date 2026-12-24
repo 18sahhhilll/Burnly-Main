@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Users, IndianRupee, TrendingUp, Building, Server } from 'lucide-react';
-import { listItemVariants } from '../lib/animations.js';
 
 export const InputForm = ({ scenarioData, onChange }) => {
   const data = scenarioData || {};
@@ -53,64 +52,67 @@ export const InputForm = ({ scenarioData, onChange }) => {
     handleFieldChange('hiringTimeline', updated);
   };
 
+  const inputClass =
+    'w-full bg-surface-raised border border-surface-border focus:border-accent-lime focus:ring-1 focus:ring-accent-lime rounded-lg px-3 py-2 text-sm text-ink-primary font-mono transition-colors outline-none';
+
   return (
-    <div className="bg-[#151D2A] border border-[#222E42] rounded-xl p-5 space-y-6 text-[#E8EAF0] shadow-lg">
-      <div className="flex items-center justify-between border-b border-[#222E42] pb-3">
-        <h2 className="text-lg font-semibold tracking-wide flex items-center gap-2 text-white">
-          <Building className="w-5 h-5 text-blue-400" />
+    <div className="bg-surface-panel border border-surface-border rounded-xl p-4 space-y-5 text-ink-primary">
+      <div className="flex items-center justify-between border-b border-surface-border pb-3 gap-2">
+        <h2 className="text-sm sm:text-base font-semibold flex items-center gap-2 text-ink-primary">
+          <Building className="w-4 h-4 text-accent-lime shrink-0" />
           Financial Model Inputs
         </h2>
-        <span className="text-xs font-mono text-blue-400 bg-blue-950/60 px-2.5 py-1 rounded-md border border-blue-800/40">
+        <span className="text-[11px] font-medium text-accent-lime bg-accent-lime/10 px-2.5 py-1 rounded-full border border-accent-lime/30 shrink-0">
           Live Sync Active
         </span>
       </div>
 
       {/* 1. Cash & Revenue Section */}
       <div className="space-y-3">
-        <h3 className="text-xs uppercase tracking-wider font-bold text-gray-400 flex items-center gap-1.5">
-          <IndianRupee className="w-4 h-4 text-emerald-400" />
-          Cash & Revenue
+        <h3 className="text-xs uppercase tracking-wider font-medium text-ink-muted flex items-center gap-1.5">
+          <IndianRupee className="w-3.5 h-3.5 text-accent-lime" />
+          Cash &amp; Revenue
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
+            <label className="block text-xs font-medium text-ink-muted mb-1">
               Starting Cash (₹)
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-2.5 text-gray-500 text-sm">₹</span>
+              <span className="absolute left-3 top-2 text-ink-muted text-sm">₹</span>
               <input
                 type="number"
                 min="0"
                 value={data.startingCash ?? 0}
                 onChange={(e) => handleNumberChange('startingCash', e.target.value)}
-                className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg pl-7 pr-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+                className={`${inputClass} pl-7`}
                 placeholder="1000000"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
+            <label className="block text-xs font-medium text-ink-muted mb-1">
               Monthly Revenue (₹)
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-2.5 text-gray-500 text-sm">₹</span>
+              <span className="absolute left-3 top-2 text-ink-muted text-sm">₹</span>
               <input
                 type="number"
                 min="0"
                 value={data.monthlyRevenue ?? 0}
                 onChange={(e) => handleNumberChange('monthlyRevenue', e.target.value)}
-                className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg pl-7 pr-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+                className={`${inputClass} pl-7`}
                 placeholder="25000"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1 flex items-center justify-between">
+            <label className="block text-xs font-medium text-ink-muted mb-1 flex items-center justify-between">
               <span>Growth Rate (%/mo)</span>
-              <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+              <TrendingUp className="w-3.5 h-3.5 text-chart-green" />
             </label>
             <div className="relative">
               <input
@@ -119,27 +121,27 @@ export const InputForm = ({ scenarioData, onChange }) => {
                 step="0.5"
                 value={data.revenueGrowthRate ?? 0}
                 onChange={(e) => handleNumberChange('revenueGrowthRate', e.target.value)}
-                className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg px-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+                className={`${inputClass} pr-7`}
                 placeholder="5"
               />
-              <span className="absolute right-3 top-2.5 text-gray-500 text-sm">%</span>
+              <span className="absolute right-3 top-2 text-ink-muted text-sm">%</span>
             </div>
           </div>
         </div>
       </div>
 
-      <hr className="border-[#222E42]" />
+      <hr className="border-surface-border" />
 
       {/* 2. Fixed & Recurring Spend */}
       <div className="space-y-3">
-        <h3 className="text-xs uppercase tracking-wider font-bold text-gray-400 flex items-center gap-1.5">
-          <Server className="w-4 h-4 text-indigo-400" />
+        <h3 className="text-xs uppercase tracking-wider font-medium text-ink-muted flex items-center gap-1.5">
+          <Server className="w-3.5 h-3.5 text-chart-green" />
           Recurring Monthly Spend
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
+            <label className="block text-xs font-medium text-ink-muted mb-1">
               Base Payroll (₹/mo)
             </label>
             <input
@@ -147,12 +149,12 @@ export const InputForm = ({ scenarioData, onChange }) => {
               min="0"
               value={data.payrollSpend ?? 0}
               onChange={(e) => handleNumberChange('payrollSpend', e.target.value)}
-              className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg px-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
+            <label className="block text-xs font-medium text-ink-muted mb-1">
               Founder Salary (₹/mo)
             </label>
             <input
@@ -160,69 +162,69 @@ export const InputForm = ({ scenarioData, onChange }) => {
               min="0"
               value={data.founderSalary ?? 0}
               onChange={(e) => handleNumberChange('founderSalary', e.target.value)}
-              className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg px-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
-              Marketing & Growth (₹/mo)
+            <label className="block text-xs font-medium text-ink-muted mb-1">
+              Marketing &amp; Growth (₹/mo)
             </label>
             <input
               type="number"
               min="0"
               value={data.marketingSpend ?? 0}
               onChange={(e) => handleNumberChange('marketingSpend', e.target.value)}
-              className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg px-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
-              Infrastructure & Cloud (₹/mo)
+            <label className="block text-xs font-medium text-ink-muted mb-1">
+              Infrastructure &amp; Cloud (₹/mo)
             </label>
             <input
               type="number"
               min="0"
               value={data.infrastructureSpend ?? 0}
               onChange={(e) => handleNumberChange('infrastructureSpend', e.target.value)}
-              className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg px-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+              className={inputClass}
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1">
-              Ops & Overhead (₹/mo)
+            <label className="block text-xs font-medium text-ink-muted mb-1">
+              Ops &amp; Overhead (₹/mo)
             </label>
             <input
               type="number"
               min="0"
               value={data.opsSpend ?? 0}
               onChange={(e) => handleNumberChange('opsSpend', e.target.value)}
-              className="w-full bg-[#1A2436] border border-[#222E42] focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-lg px-3 py-2 text-sm text-white font-mono transition-colors outline-none"
+              className={inputClass}
             />
           </div>
         </div>
       </div>
 
-      <hr className="border-[#222E42]" />
+      <hr className="border-surface-border" />
 
       {/* 3. Hiring Timeline Section */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-xs uppercase tracking-wider font-bold text-gray-400 flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-sky-400" />
+            <h3 className="text-xs uppercase tracking-wider font-medium text-ink-muted flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-accent-lime" />
               Hiring Plan Timeline
             </h3>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Future headcount additions and start months (1–36)
             </p>
           </div>
           <button
             type="button"
             onClick={addHireRow}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 bg-blue-950/70 hover:bg-blue-900 border border-blue-700/50 px-3 py-1.5 rounded-lg transition-all active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink bg-accent-lime hover:opacity-90 px-3 py-1.5 rounded-lg cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Hire Row
@@ -230,8 +232,8 @@ export const InputForm = ({ scenarioData, onChange }) => {
         </div>
 
         {hiringTimeline.length === 0 ? (
-          <div className="bg-[#1A2436]/50 border border-dashed border-[#222E42] rounded-lg p-4 text-center text-xs text-gray-400">
-            No planned hires added yet. Click "Add Hire Row" to model headcount growth over time.
+          <div className="bg-surface-raised/60 border border-dashed border-surface-border rounded-xl p-4 text-center text-xs text-ink-muted">
+            No planned hires added yet. Click &quot;Add Hire Row&quot; to model headcount growth over time.
           </div>
         ) : (
           <div className="space-y-2.5">
@@ -240,15 +242,15 @@ export const InputForm = ({ scenarioData, onChange }) => {
                 <motion.div
                   key={hire.id || index}
                   layout
-                  initial={{ opacity: 0, y: -10, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, transition: { duration: 0.15 } }}
                   transition={{ duration: 0.2 }}
-                  className="bg-[#1A2436] border border-[#222E42] rounded-lg p-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center transition-colors hover:border-gray-600"
+                  className="bg-surface-raised border border-surface-border rounded-xl p-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
                 >
                   {/* Role Title */}
                   <div className="sm:col-span-5">
-                    <label className="block text-[10px] text-gray-400 uppercase font-medium mb-0.5">
+                    <label className="block text-[10px] text-ink-muted uppercase font-medium mb-0.5">
                       Role / Position Title
                     </label>
                     <input
@@ -256,14 +258,14 @@ export const InputForm = ({ scenarioData, onChange }) => {
                       value={hire.role || ''}
                       onChange={(e) => updateHireRow(index, 'role', e.target.value)}
                       placeholder="e.g. Senior Backend Engineer"
-                      className="w-full bg-[#151D2A] border border-[#222E42] rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-surface-panel border border-surface-border rounded-lg px-2.5 py-1.5 text-xs text-ink-primary focus:outline-none focus:border-accent-lime"
                     />
                   </div>
 
                   {/* Start Month */}
                   <div className="sm:col-span-2">
-                    <label className="block text-[10px] text-gray-400 uppercase font-medium mb-0.5">
-                      Start Month
+                    <label className="block text-[10px] text-ink-muted uppercase font-medium mb-0.5">
+                      Start Mo
                     </label>
                     <input
                       type="number"
@@ -271,27 +273,27 @@ export const InputForm = ({ scenarioData, onChange }) => {
                       max="36"
                       value={hire.startMonth ?? 1}
                       onChange={(e) => updateHireRow(index, 'startMonth', e.target.value)}
-                      className="w-full bg-[#151D2A] border border-[#222E42] rounded px-2 py-1.5 text-xs text-white text-center font-mono focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-surface-panel border border-surface-border rounded-lg px-2 py-1.5 text-xs text-ink-primary text-center font-mono focus:outline-none focus:border-accent-lime"
                     />
                   </div>
 
                   {/* Count */}
                   <div className="sm:col-span-2">
-                    <label className="block text-[10px] text-gray-400 uppercase font-medium mb-0.5">
-                      Headcount
+                    <label className="block text-[10px] text-ink-muted uppercase font-medium mb-0.5">
+                      Count
                     </label>
                     <input
                       type="number"
                       min="1"
                       value={hire.count ?? 1}
                       onChange={(e) => updateHireRow(index, 'count', e.target.value)}
-                      className="w-full bg-[#151D2A] border border-[#222E42] rounded px-2 py-1.5 text-xs text-white text-center font-mono focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-surface-panel border border-surface-border rounded-lg px-2 py-1.5 text-xs text-ink-primary text-center font-mono focus:outline-none focus:border-accent-lime"
                     />
                   </div>
 
                   {/* Monthly Salary per Hire */}
                   <div className="sm:col-span-2">
-                    <label className="block text-[10px] text-gray-400 uppercase font-medium mb-0.5">
+                    <label className="block text-[10px] text-ink-muted uppercase font-medium mb-0.5">
                       Salary (₹/mo)
                     </label>
                     <input
@@ -299,17 +301,18 @@ export const InputForm = ({ scenarioData, onChange }) => {
                       min="0"
                       value={hire.monthlySalary ?? 0}
                       onChange={(e) => updateHireRow(index, 'monthlySalary', e.target.value)}
-                      className="w-full bg-[#151D2A] border border-[#222E42] rounded px-2 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full bg-surface-panel border border-surface-border rounded-lg px-2 py-1.5 text-xs text-ink-primary font-mono focus:outline-none focus:border-accent-lime"
                     />
                   </div>
 
                   {/* Remove button */}
-                  <div className="sm:col-span-1 flex justify-end pt-3 sm:pt-0">
+                  <div className="sm:col-span-1 flex justify-end pt-2 sm:pt-0">
                     <button
                       type="button"
                       onClick={() => removeHireRow(index)}
                       title="Remove Hire"
-                      className="text-gray-400 hover:text-red-400 p-1.5 rounded hover:bg-red-950/40 transition-colors cursor-pointer active:scale-95"
+                      aria-label="Remove Hire"
+                      className="text-ink-muted hover:text-status-danger p-1.5 rounded-lg hover:bg-surface-panel transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

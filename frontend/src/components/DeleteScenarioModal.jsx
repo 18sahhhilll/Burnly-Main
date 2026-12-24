@@ -14,34 +14,32 @@ export const DeleteScenarioModal = ({
     <AnimatePresence>
       {isOpen && scenario && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* Backdrop */}
           <motion.div
             variants={backdropVariants}
             initial="initial"
             animate="animate"
             exit="exit"
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/75"
             onClick={onClose}
           />
 
-          {/* Modal */}
           <motion.div
             variants={modalVariants}
             initial="initial"
             animate="animate"
             exit="exit"
-            className="relative bg-[#151D2A] border border-[#222E42] rounded-xl w-full max-w-md p-6 shadow-2xl space-y-5 text-[#E8EAF0] z-10"
+            className="relative bg-surface-panel border border-surface-border rounded-xl w-full max-w-md p-5 space-y-5 text-ink-primary z-10"
             role="dialog"
             aria-modal="true"
           >
-            <div className="flex items-center justify-between border-b border-[#222E42] pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-red-400" />
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="text-base font-semibold text-ink-primary flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-status-danger" />
                 Delete Scenario
               </h3>
               <button
                 onClick={onClose}
-                className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-[#1A2436] transition-colors cursor-pointer"
+                className="text-ink-muted hover:text-ink-primary p-1 rounded-lg hover:bg-surface-raised transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />
@@ -50,15 +48,15 @@ export const DeleteScenarioModal = ({
 
             {isLastScenario ? (
               <div className="space-y-4">
-                <p className="text-xs text-gray-300 leading-relaxed bg-amber-950/40 border border-amber-900/50 p-3.5 rounded-lg">
-                  You cannot delete <span className="font-bold text-white">"{scenario.title}"</span> because it is your only remaining scenario. At least one scenario must remain active in Burnly.
+                <p className="text-xs text-ink-muted leading-relaxed bg-status-warning/10 border border-status-warning/35 p-3.5 rounded-xl">
+                  You cannot delete <span className="font-semibold text-ink-primary">&quot;{scenario.title}&quot;</span> because it is your only remaining scenario. At least one scenario must remain active in Burnly.
                 </p>
 
                 <div className="flex justify-end pt-2">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors cursor-pointer active:scale-95"
+                    className="px-4 py-2 text-xs font-semibold text-accent-ink bg-accent-lime hover:opacity-90 rounded-lg cursor-pointer"
                   >
                     Understood
                   </button>
@@ -66,15 +64,15 @@ export const DeleteScenarioModal = ({
               </div>
             ) : (
               <div className="space-y-4">
-                <p className="text-xs text-gray-300 leading-relaxed">
-                  Are you sure you want to delete <span className="font-bold text-white">"{scenario.title}"</span>? This action cannot be undone.
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Are you sure you want to delete <span className="font-semibold text-ink-primary">&quot;{scenario.title}&quot;</span>? This action cannot be undone.
                 </p>
 
                 <div className="flex justify-end gap-3 pt-2">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 text-xs font-medium text-gray-400 hover:text-white bg-[#1A2436] border border-[#222E42] rounded-lg transition-colors cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-ink-muted hover:text-ink-primary bg-surface-raised border border-surface-border rounded-lg cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -84,7 +82,7 @@ export const DeleteScenarioModal = ({
                       onConfirmDelete(scenario._id || scenario.id);
                       onClose();
                     }}
-                    className="px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-500 rounded-lg transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 text-xs font-semibold text-accent-ink bg-status-danger hover:opacity-90 rounded-lg cursor-pointer flex items-center gap-1.5"
                   >
                     <Trash2 className="w-4 h-4" />
                     Delete Scenario

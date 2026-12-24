@@ -37,7 +37,7 @@ const GuestOnlyRoute = ({ children }) => {
 
 // 404 wrapper (works outside of router context)
 const NotFound404 = () => (
-  <div className="min-h-screen bg-[#0E1420]">
+  <div className="min-h-screen bg-surface-bg">
     <NotFoundPage onGoHome={() => window.location.replace('/')} />
   </div>
 );

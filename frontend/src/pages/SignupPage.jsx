@@ -5,6 +5,7 @@ import { Flame, Mail, Lock, User, Eye, EyeOff, Loader2, AlertCircle, ArrowLeft, 
 import { useAuth } from '../context/AuthContext.jsx';
 import { AuthBrandPanel } from '../components/auth/AuthBrandPanel.jsx';
 import { OAuthButtons } from '../components/auth/OAuthButtons.jsx';
+import { BrandLogo } from '../components/common/BrandLogo.jsx';
 
 const PasswordStrength = ({ password }) => {
   const checks = [
@@ -13,7 +14,7 @@ const PasswordStrength = ({ password }) => {
     { label: 'Has uppercase', pass: /[A-Z]/.test(password) },
   ];
   const passed = checks.filter((c) => c.pass).length;
-  const colors = ['bg-rose-500', 'bg-amber-500', 'bg-emerald-500'];
+  const colors = ['bg-rose-500', 'bg-amber-500', 'bg-chart-green'];
 
   if (!password) return null;
 
@@ -24,7 +25,7 @@ const PasswordStrength = ({ password }) => {
           <div
             key={i}
             className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
-              i < passed ? colors[passed - 1] : 'bg-[#1A2436]'
+              i < passed ? colors[passed - 1] : 'bg-surface-raised'
             }`}
           />
         ))}
@@ -34,7 +35,7 @@ const PasswordStrength = ({ password }) => {
           <span
             key={c.label}
             className={`flex items-center gap-1 text-[10px] font-mono transition-colors duration-150 ${
-              c.pass ? 'text-emerald-400' : 'text-gray-500'
+              c.pass ? 'text-accent-lime' : 'text-ink-muted'
             }`}
           >
             <Check className="w-2.5 h-2.5" />
@@ -93,22 +94,17 @@ export const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080C14] text-[#E8EAF0] grid lg:grid-cols-12 relative overflow-hidden">
+    <div className="min-h-screen bg-surface-bg text-ink-primary grid lg:grid-cols-12 relative overflow-hidden">
       {/* ─── Left Form Column (7 cols) ────────────────────────────────────────── */}
       <div className="lg:col-span-7 flex flex-col justify-between p-6 sm:p-10 lg:p-14 z-10">
         {/* Top Header */}
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-md shadow-blue-900/30 group-hover:scale-105 transition-transform">
-              <Flame className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-bold text-white text-base tracking-tight font-heading">
-              Burnly
-            </span>
+          <Link to="/" className="flex items-center">
+            <BrandLogo variant="horizontal" sizeClass="h-8 w-auto" />
           </Link>
           <Link
             to="/"
-            className="flex items-center gap-1.5 text-xs font-medium text-gray-400 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink-primary transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to home
@@ -118,10 +114,10 @@ export const SignupPage = () => {
         {/* Center Form Container */}
         <div className="max-w-md w-full mx-auto my-8 space-y-5">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-heading">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-ink-primary tracking-tight font-heading">
               Create your account
             </h1>
-            <p className="text-xs sm:text-sm text-gray-400 mt-1.5">
+            <p className="text-xs sm:text-sm text-ink-muted mt-1.5">
               Start modeling your startup's financial runway with deterministic precision.
             </p>
           </div>
@@ -131,8 +127,8 @@ export const SignupPage = () => {
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
-            <div className="border-t border-white/10 w-full" />
-            <span className="bg-[#080C14] px-3 text-[11px] font-mono text-gray-500 uppercase tracking-wider relative">
+            <div className="border-t border-surface-border w-full" />
+            <span className="bg-surface-bg px-3 text-[11px] font-mono text-ink-muted uppercase tracking-wider relative">
               Or with email
             </span>
           </div>
@@ -149,10 +145,10 @@ export const SignupPage = () => {
                   transition: { duration: 0.35 },
                 }}
                 exit={{ opacity: 0, y: -4 }}
-                className="bg-rose-950/60 border border-rose-800/80 p-3 rounded-xl flex items-start gap-2.5 text-xs text-rose-300"
+                className="bg-status-danger/10 border border-status-danger/40 p-3 rounded-xl flex items-start gap-2.5 text-xs text-status-danger"
                 role="alert"
               >
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-status-danger shrink-0 mt-0.5" />
                 <span>{error}</span>
               </motion.div>
             )}
@@ -162,11 +158,11 @@ export const SignupPage = () => {
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Full Name */}
             <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1 font-mono">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1 font-mono">
                 Full Name
               </label>
               <div className="relative">
-                <User className="absolute left-3.5 top-3 w-4 h-4 text-gray-500" />
+                <User className="absolute left-3.5 top-3 w-4 h-4 text-ink-muted" />
                 <input
                   type="text"
                   required
@@ -174,18 +170,18 @@ export const SignupPage = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Sahil Verma"
-                  className="w-full bg-[#131B2E] border border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white transition-all outline-none"
+                  className="w-full bg-surface-raised border border-surface-border focus:border-accent-lime/40 focus:ring-2 focus:ring-accent-lime/20 rounded-xl pl-10 pr-4 py-2.5 text-sm text-ink-primary transition-all outline-none"
                 />
               </div>
             </div>
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1 font-mono">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1 font-mono">
                 Work Email
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-3 w-4 h-4 text-gray-500" />
+                <Mail className="absolute left-3.5 top-3 w-4 h-4 text-ink-muted" />
                 <input
                   type="email"
                   required
@@ -193,18 +189,18 @@ export const SignupPage = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="founder@startup.com"
-                  className="w-full bg-[#131B2E] border border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white transition-all outline-none"
+                  className="w-full bg-surface-raised border border-surface-border focus:border-accent-lime/40 focus:ring-2 focus:ring-accent-lime/20 rounded-xl pl-10 pr-4 py-2.5 text-sm text-ink-primary transition-all outline-none"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1 font-mono">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1 font-mono">
                 Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3 w-4 h-4 text-gray-500" />
+                <Lock className="absolute left-3.5 top-3 w-4 h-4 text-ink-muted" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
@@ -212,12 +208,12 @@ export const SignupPage = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-[#131B2E] border border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white transition-all outline-none"
+                  className="w-full bg-surface-raised border border-surface-border focus:border-accent-lime/40 focus:ring-2 focus:ring-accent-lime/20 rounded-xl pl-10 pr-10 py-2.5 text-sm text-ink-primary transition-all outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-2.5 text-gray-500 hover:text-gray-300 p-1 transition-colors"
+                  className="absolute right-3 top-2.5 text-ink-muted hover:text-ink-muted p-1 transition-colors"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -228,11 +224,11 @@ export const SignupPage = () => {
 
             {/* Confirm Password */}
             <div>
-              <label className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-1 font-mono">
+              <label className="block text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1 font-mono">
                 Confirm Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3 w-4 h-4 text-gray-500" />
+                <Lock className="absolute left-3.5 top-3 w-4 h-4 text-ink-muted" />
                 <input
                   type={showConfirm ? 'text' : 'password'}
                   required
@@ -240,37 +236,37 @@ export const SignupPage = () => {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
-                  className={`w-full bg-[#131B2E] border rounded-xl pl-10 pr-10 py-2.5 text-sm text-white transition-all outline-none ${
+                  className={`w-full bg-surface-raised border rounded-xl pl-10 pr-10 py-2.5 text-sm text-ink-primary transition-all outline-none ${
                     confirmPassword && confirmPassword !== password
                       ? 'border-rose-600 focus:ring-2 focus:ring-rose-500/20'
-                      : 'border-white/10 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20'
+                      : 'border-surface-border focus:border-accent-lime/40 focus:ring-2 focus:ring-accent-lime/20'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-3 top-2.5 text-gray-500 hover:text-gray-300 p-1 transition-colors"
+                  className="absolute right-3 top-2.5 text-ink-muted hover:text-ink-muted p-1 transition-colors"
                   aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
                 >
                   {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {confirmPassword && confirmPassword !== password && (
-                <p className="text-[11px] text-rose-400 mt-1 font-mono">Passwords do not match</p>
+                <p className="text-[11px] text-status-danger mt-1 font-mono">Passwords do not match</p>
               )}
             </div>
 
             {/* Terms Checkbox */}
-            <label className="flex items-start gap-2.5 text-xs text-gray-400 cursor-pointer pt-1">
+            <label className="flex items-start gap-2.5 text-xs text-ink-muted cursor-pointer pt-1">
               <input
                 type="checkbox"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
-                className="w-4 h-4 mt-0.5 rounded bg-[#131B2E] border-white/20 accent-blue-600 cursor-pointer"
+                className="w-4 h-4 mt-0.5 rounded bg-surface-raised border-surface-border accent-accent-lime cursor-pointer"
               />
               <span className="leading-snug select-none">
                 I understand that Burnly is a mathematical simulation planning aid and does not constitute formal financial or legal advice.{' '}
-                <Link to="/terms" className="text-blue-400 hover:text-blue-300 underline">
+                <Link to="/terms" className="text-accent-lime hover:text-accent-lime underline">
                   Read Terms &amp; Privacy
                 </Link>
               </span>
@@ -280,7 +276,7 @@ export const SignupPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-900/30 flex items-center justify-center gap-2 text-sm active:scale-98 cursor-pointer mt-3"
+              className="w-full py-3 bg-accent-lime hover:opacity-90 text-accent-ink disabled:opacity-50 disabled:cursor-not-allowed font-semibold rounded-xl transition-all flex items-center justify-center gap-2 text-sm active:scale-98 cursor-pointer mt-3"
             >
               {loading ? (
                 <>
@@ -294,11 +290,11 @@ export const SignupPage = () => {
           </form>
 
           {/* Switch to Login */}
-          <div className="text-center text-xs text-gray-400 pt-1">
+          <div className="text-center text-xs text-ink-muted pt-1">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="text-blue-400 hover:text-blue-300 font-semibold transition-colors"
+              className="text-accent-lime hover:text-accent-lime font-semibold transition-colors"
             >
               Sign in
             </Link>
@@ -306,8 +302,8 @@ export const SignupPage = () => {
         </div>
 
         {/* Bottom Trust Line */}
-        <div className="flex items-center justify-center gap-2 text-[11px] text-gray-500 pt-4">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="flex items-center justify-center gap-2 text-[11px] text-ink-muted pt-4">
+          <ShieldCheck className="w-3.5 h-3.5 text-accent-lime" />
           <span>No credit card required · Free forever for early-stage founders</span>
         </div>
       </div>

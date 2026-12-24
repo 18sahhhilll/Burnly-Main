@@ -113,7 +113,7 @@ export const NotFoundPage = ({ onGoHome }) => {
           {/* 4 👻 4 */}
           <div className="flex items-center justify-center gap-4 md:gap-6 mb-8 md:mb-12">
             <motion.span
-              className="text-[80px] md:text-[120px] font-bold text-gray-100 opacity-70 font-mono select-none"
+              className="text-[80px] md:text-[120px] font-bold text-ink-primary opacity-80 font-mono select-none"
               variants={numberVariants}
               custom={-1}
             >
@@ -136,7 +136,7 @@ export const NotFoundPage = ({ onGoHome }) => {
             </motion.div>
 
             <motion.span
-              className="text-[80px] md:text-[120px] font-bold text-gray-100 opacity-70 font-mono select-none"
+              className="text-[80px] md:text-[120px] font-bold text-ink-primary opacity-80 font-mono select-none"
               variants={numberVariants}
               custom={1}
             >
@@ -146,7 +146,7 @@ export const NotFoundPage = ({ onGoHome }) => {
 
           {/* Heading */}
           <motion.h1
-            className="text-3xl md:text-5xl font-bold text-gray-100 mb-4 md:mb-6 opacity-70 select-none"
+            className="text-3xl md:text-5xl font-semibold text-ink-primary mb-4 md:mb-6 select-none"
             variants={itemVariants}
           >
             Boo! Page missing!
@@ -154,7 +154,7 @@ export const NotFoundPage = ({ onGoHome }) => {
 
           {/* Subtext */}
           <motion.p
-            className="text-lg md:text-xl text-gray-300 mb-8 md:mb-12 opacity-50 select-none"
+            className="text-lg md:text-xl text-ink-muted mb-8 md:mb-12 select-none"
             variants={itemVariants}
           >
             Whoops! This page must be a ghost — it&apos;s not here!
@@ -170,7 +170,7 @@ export const NotFoundPage = ({ onGoHome }) => {
           >
             <button
               onClick={onGoHome}
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-full text-lg font-medium transition-colors select-none cursor-pointer"
+              className="inline-flex items-center gap-2 bg-accent-lime hover:opacity-90 text-accent-ink px-8 py-3 rounded-full text-base font-semibold transition-opacity select-none cursor-pointer"
             >
               <ArrowLeft className="w-5 h-5" />
               Find shelter
